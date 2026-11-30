@@ -118,6 +118,8 @@ export const Project = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   title: z.string(),
   summary: z.string().max(280),
+  /** One line for the résumé's Selected Projects section: what the project proves. */
+  resumeLine: z.string().max(170),
   status: ProjectStatus,
   kind: z.enum(["portfolio", "professional", "personal"]),
   dates: z.object({ start: yearMonth, end: yearMonth.nullable() }).optional(),

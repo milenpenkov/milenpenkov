@@ -5,11 +5,36 @@ import { ProjectCard } from "@/components/project-card";
 import { ButtonLink, Container, Eyebrow, SectionHeading, TextLink } from "@/components/ui";
 import { content, getDiagram, publicProjects, resumePdfName } from "@/lib/content";
 
+/** One card per role type. "work" is employment; "projects" is open-source evidence on this site. */
 const CAPABILITIES = [
-  { title: "Full-stack product delivery", body: "React and TypeScript front ends backed by Node.js and Python services, from technical design to production rollout." },
-  { title: "Cloud & engineering quality", body: "Services on AWS and GCP, with code reviews, automated testing and CI/CD as everyday habits." },
-  { title: "AI-powered features", body: "Integrating AI capabilities and automation into product workflows, with guardrails and evaluation." },
-  { title: "Technical leadership", body: "Mentoring engineers and working with product and stakeholders across time zones in a fully remote team." },
+  {
+    title: "Frontend",
+    work: "React and TypeScript applications at Novatekra and, for international customers, at Accedia; refactoring and reusable components for performance and maintainability.",
+    projects: "This site: zero axe violations on 14 routes, Lighthouse accessibility 100, and core pages that work without JavaScript.",
+    href: "/projects/portfolio-site",
+    tags: ["React", "TypeScript", "Next.js", "Tailwind CSS", "Accessibility"],
+  },
+  {
+    title: "Backend",
+    work: "Node.js and Python services deployed on AWS and GCP at Novatekra; REST APIs and Node.js backend services on Google Cloud at Accedia.",
+    projects: "Validated, rate-limited streaming API and a read-only MCP server sharing one service layer.",
+    href: "/projects/portfolio-assistant",
+    tags: ["Node.js", "Python", "REST APIs", "AWS", "GCP"],
+  },
+  {
+    title: "AI engineering",
+    work: "Integrating AI-powered capabilities and automation into product workflows at Novatekra.",
+    projects: "RAG assistant with tool calling and a 45-question evaluation suite; on-device semantic search with Transformers.js.",
+    href: "/projects/portfolio-assistant",
+    tags: ["RAG", "LLM tool calling", "MCP", "Vercel AI SDK", "Transformers.js"],
+  },
+  {
+    title: "Full-stack delivery",
+    work: "Owning features end to end, from technical design to production rollout; code reviews, automated testing, CI/CD and mentoring.",
+    projects: "Rust/WebAssembly and WebGPU demos, CI with lint, type checks, unit, end-to-end and accessibility tests.",
+    href: "/projects",
+    tags: ["System design", "CI/CD", "Testing", "Rust", "WebAssembly"],
+  },
 ];
 
 export default function Home() {
@@ -27,7 +52,7 @@ export default function Home() {
             <h1 className="mt-6 font-serif text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">{profile.name}</h1>
             <p className="mt-4 text-xl font-medium text-fg sm:text-2xl">{profile.headline}</p>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-              I design and ship scalable, reliable full-stack products with React, TypeScript, Node.js and Python on AWS and GCP, and help teams move fast without breaking things.
+              I design and ship scalable, reliable products across the stack: React and TypeScript interfaces, Node.js and Python services on AWS and GCP, and AI features that are grounded and measurable.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href="/projects">View projects</ButtonLink>
@@ -63,27 +88,33 @@ export default function Home() {
         </Container>
       </section>
 
-      <section aria-labelledby="selected" className="border-t border-line bg-sunk/60 py-16 sm:py-20">
+      <section aria-labelledby="capabilities" className="border-t border-line py-16 sm:py-20">
         <Container>
-          <SectionHeading id="selected" eyebrow="Selected work" title="Portfolio projects" action={<TextLink href="/projects">All projects</TextLink>} />
-          <p className="-mt-4 mb-8 max-w-2xl text-muted">Built for this site and open source. They demonstrate AI, backend, systems and graphics engineering with real tests and measurements; they are not employment history.</p>
-          <div className="grid gap-5 md:grid-cols-2">
-            {publicProjects.map((p) => <ProjectCard key={p.slug} project={p} />)}
-          </div>
-        </Container>
-      </section>
-
-      <section aria-labelledby="capabilities" className="py-16 sm:py-20">
-        <Container>
-          <SectionHeading id="capabilities" eyebrow="Capabilities" title="Where I add the most value" />
-          <ul className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
+          <SectionHeading id="capabilities" eyebrow="Capabilities" title="Frontend, backend, AI and full-stack" />
+          <p className="-mt-4 mb-8 max-w-2xl text-muted">For each area: what I&apos;ve done at work, and open-source evidence on this site you can inspect.</p>
+          <ul className="grid gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-2">
             {CAPABILITIES.map((c) => (
-              <li key={c.title} className="bg-bg p-6">
-                <h3 className="font-semibold">{c.title}</h3>
-                <p className="mt-2 text-sm text-muted">{c.body}</p>
+              <li key={c.title} className="flex flex-col bg-bg p-6">
+                <h3 className="font-serif text-xl font-semibold">{c.title}</h3>
+                <dl className="mt-3 flex-1 space-y-3 text-sm">
+                  <div><dt className="font-mono text-[11px] uppercase tracking-wider text-subtle">At work</dt><dd className="mt-0.5 text-muted">{c.work}</dd></div>
+                  <div><dt className="font-mono text-[11px] uppercase tracking-wider text-subtle">In projects</dt><dd className="mt-0.5 text-muted">{c.projects}</dd></div>
+                </dl>
+                <p className="mt-4 font-mono text-xs text-subtle">{c.tags.join(" · ")}</p>
+                <TextLink href={c.href} className="mt-3 text-sm">See the evidence<span className="sr-only"> for {c.title}</span></TextLink>
               </li>
             ))}
           </ul>
+        </Container>
+      </section>
+
+      <section aria-labelledby="selected" className="border-t border-line bg-sunk/60 py-16 sm:py-20">
+        <Container>
+          <SectionHeading id="selected" eyebrow="Selected work" title="Portfolio projects" action={<TextLink href="/projects">All projects</TextLink>} />
+          <p className="-mt-4 mb-8 max-w-2xl text-muted">Built for this site and open source. They cover frontend, backend, AI, systems and graphics work with real tests and measurements; they are not employment history.</p>
+          <div className="grid gap-5 md:grid-cols-2">
+            {publicProjects.map((p) => <ProjectCard key={p.slug} project={p} />)}
+          </div>
         </Container>
       </section>
 
@@ -108,7 +139,7 @@ export default function Home() {
         <Container>
           <div className="rounded-2xl border border-line bg-elev p-8 sm:p-12">
             <h2 id="cta" className="font-serif text-3xl font-semibold tracking-tight">Let&apos;s build something together.</h2>
-            <p className="mt-3 max-w-xl text-muted">I&apos;m open to Lead and Senior Software Engineer roles, remote or hybrid. The fastest way to reach me is LinkedIn.</p>
+            <p className="mt-3 max-w-xl text-muted">I&apos;m open to frontend, backend, full-stack and AI engineering roles, remote or hybrid. The fastest way to reach me is LinkedIn.</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <ButtonLink href={profile.contacts.find((c) => c.preferred)!.url}>Message me on LinkedIn</ButtonLink>
               <ButtonLink href="/contact" variant="secondary">Other ways to connect</ButtonLink>

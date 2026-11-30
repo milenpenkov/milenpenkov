@@ -19,7 +19,7 @@
     "content:validate": "vitest run tests/unit/content.test.ts",
     "wasm:build": "cargo build --manifest-path crates/bench/Cargo.toml --target wasm32-unknown-unknown --release && npm run wasm:copy",
     "wasm:copy": "node scripts/copy-wasm.mjs",
-    "resume:export": "node scripts/export-resume.mjs"
+    "resume:export": "node scripts/export-resume.mjs --a4"
   },
   "dependencies": {
     "@ai-sdk/react": "^4.0.189",

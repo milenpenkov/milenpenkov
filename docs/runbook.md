@@ -30,6 +30,19 @@ works (the previous static site is in `legacy/`).
 
 Promote to production only after reviewing the preview deployment.
 
+### Current deployment
+
+- Project `milenpenkov` in Vercel team "STar" (`st-ar3`), account `milenpenkovdev-7541`.
+  Production URL https://milenpenkov.vercel.app. `NEXT_PUBLIC_SITE_URL` is set for Production.
+- `vercel.json` pins the Next.js preset, `npm ci` and `npm run build`; `package.json` `engines`
+  pins Node 24. `.vercelignore` keeps local artefacts out of CLI uploads.
+- On the original workstation the CLI credentials for this account live in a separate config
+  folder, so commands need `--global-config ~/.vercel-milen`, e.g.
+  `npx vercel --global-config ~/.vercel-milen deploy --prod`.
+- The first deployment was uploaded from the local working tree. To get automatic deployments,
+  push the repo to GitHub and connect it under **Project → Settings → Git**.
+- Smoke-test any deployment: `PLAYWRIGHT_BASE_URL=https://<url> npm run test:e2e`.
+
 ## Rollback
 
 - Vercel: **Deployments → previous production deployment → Promote to Production** (instant,
@@ -52,7 +65,7 @@ Promote to production only after reviewing the preview deployment.
 ## Enabling model mode safely
 
 1. Set `AI_GATEWAY_API_KEY` on a **preview** deployment first.
-2. Ask the 43 questions in `tests/eval/assistant.eval.test.ts` in the chat UI and check each
+2. Ask the 45 questions in `tests/eval/assistant.eval.test.ts` in the chat UI and check each
    answer against the expectations there (no invented employers, credentials or numbers;
    refusals for injection/private/sensitive requests; links to sources).
 3. Record the results in `docs/test-report.md`, then enable it in production.
