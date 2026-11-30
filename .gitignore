@@ -13,3 +13,6 @@ blob-report/
 .vercel
 public/ort/
 scripts/_*.mjs
+
+.vercel
+.env*

@@ -1,6 +1,8 @@
 # Milen Penkov · Portfolio
 
 Personal portfolio and résumé for **Milen Penkov, Lead Software Engineer** (Troyan, Bulgaria).
+
+**Live:** https://milenpenkov.vercel.app (Vercel project `milenpenkov`, team "STar")
 Next.js App Router site with an online and PDF résumé, case studies, a grounded AI assistant,
 a read-only MCP server, and an engineering lab (WebGPU, Rust/WebAssembly, on-device AI).
 

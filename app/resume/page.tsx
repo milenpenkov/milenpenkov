@@ -16,10 +16,11 @@ export default function ResumePage() {
       <Container className="no-print mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="font-serif text-2xl font-semibold">Résumé</p>
-          <p className="text-sm text-muted">Version {RESUME_VERSION} · US Letter · selectable text, single column</p>
+          <p className="text-sm text-muted">Version {RESUME_VERSION} · US Letter or A4 · selectable text, single column</p>
         </div>
         <div className="flex flex-wrap gap-3">
           <ButtonLink href={`/${resumePdfName}`} download prefetch={false}>Download PDF</ButtonLink>
+          <ButtonLink href={`/${resumePdfName.replace(".pdf", "-A4.pdf")}`} variant="secondary" download prefetch={false}>A4 PDF</ButtonLink>
           <PrintButton />
         </div>
       </Container>

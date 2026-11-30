@@ -45,7 +45,7 @@ try {
   if (a4) formats.push({ format: "A4", file: `public/${name}-A4.pdf` });
 
   for (const f of formats) {
-    const pdf = await page.pdf({ format: f.format, printBackground: false, preferCSSPageSize: f.format === "Letter", margin: { top: "0.55in", bottom: "0.55in", left: "0.6in", right: "0.6in" }, tagged: true, outline: false });
+    const pdf = await page.pdf({ format: f.format, printBackground: false, preferCSSPageSize: f.format === "Letter", margin: { top: "0.45in", bottom: "0.45in", left: "0.55in", right: "0.55in" }, tagged: true, outline: false });
     writeFileSync(f.file, pdf);
 
     // Verification
@@ -55,8 +55,10 @@ try {
     const lower = flat.toLowerCase();
     const required = ["Milen Penkov", "Summary", "Experience", "Senior Software Engineer, Novatekra", "Software Engineer, Accedia", "Skills", "Education", "Certifications", "Selected Projects", "Languages", "linkedin.com/in/milen-p-221656452"];
     const missing = required.filter((r) => !lower.includes(r.toLowerCase()));
-    const order = ["Summary", "Experience", "Skills", "Education", "Certifications", "Selected Projects", "Languages"].map((h) => lower.indexOf(h.toLowerCase()));
-    const ordered = order.every((v, i) => i === 0 || v > order[i - 1]);
+    // Headings are rendered in capitals (CSS text-transform), so match them exactly to avoid
+    // hitting the same words inside body text (e.g. "experience" in the summary).
+    const order = ["Summary", "Skills", "Experience", "Selected Projects", "Education, Certifications & Languages"].map((h) => flat.indexOf(h.toUpperCase()));
+    const ordered = order.every((v, i) => v >= 0 && (i === 0 || v > order[i - 1]));
     const forbidden = ["Download PDF", "Print", "Skip to content", "Assistant"].filter((s) => flat.includes(s));
     console.log(`${f.file}: ${pdf.length} bytes, ${totalPages} page(s), ${flat.length} chars of text`);
     if (missing.length) throw new Error(`PDF is missing: ${missing.join(", ")}`);

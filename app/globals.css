@@ -77,7 +77,7 @@ a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
 }
 
 /* Print: résumé page prints as a clean single-column document. */
-@page { size: Letter; margin: 0.55in 0.6in; }
+@page { size: Letter; margin: 0.45in 0.55in; }
 @media print {
   :root, [data-theme="dark"] { --bg: #fff; --fg: #000; --fg-muted: #222; --fg-subtle: #333; --border: #bbb; --accent-text: #000; color-scheme: light; }
   html, body { background: #fff !important; color: #000 !important; font-size: 10.5pt; line-height: 1.4; }

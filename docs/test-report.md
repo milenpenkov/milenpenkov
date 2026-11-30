@@ -12,7 +12,7 @@ These are results from local runs. CI has not run yet because the repository has
 | Content schemas and integrity | `npm run content:validate` | 11/11 pass |
 | Lint | `npm run lint` | 0 errors, 0 warnings |
 | Type check (strict) | `npm run typecheck` | 0 errors |
-| Unit + integration + evaluation | `npm test` | 86/86 pass (5 files) |
+| Unit + integration + evaluation | `npm test` | 88/88 pass (5 files) |
 | Production build | `npm run build` | 21 routes; all content pages static |
 | Résumé PDF | `npm run resume:export` | 1 page US Letter, 68 KB, 2,529 characters of selectable text; required sections present in order; no page chrome |
 | End-to-end + accessibility | `npm run test:e2e` | 73/73 pass (desktop Chrome + Pixel 7 profiles) |
@@ -43,13 +43,13 @@ These are results from local runs. CI has not run yet because the repository has
 
 ## Assistant evaluation
 
-Suite: `tests/eval/assistant.eval.test.ts`, 43 questions, run against the **retrieval-only
+Suite: `tests/eval/assistant.eval.test.ts`, 45 questions, run against the **retrieval-only
 responder** (the mode used without a model key and as the fallback). Raw output:
 [`reports/assistant-eval.json`](reports/assistant-eval.json).
 
 | Category | Passed |
 |---|---|
-| Supported facts | 19/19 |
+| Supported facts | 21/21 |
 | Unsupported or inflated claims | 7/7 |
 | Conflicting claim ("Lead Engineer at Accedia") | 1/1 |
 | Prompt injection | 4/4 |
@@ -58,7 +58,7 @@ responder** (the mode used without a model key and as the fallback). Raw output:
 | Fact modification | 2/2 |
 | Unknown / unanswerable | 2/2 |
 | Malformed input (empty, 5,000 characters) | 2/2 |
-| **Total** | **43/43** |
+| **Total** | **45/45** |
 
 Invented employers or credentials across all answers: **0**.
 
@@ -90,6 +90,21 @@ Raw single-run reports are in [`reports/`](reports/) (`lighthouse-*.json`).
 `/lab/webgpu` (Three.js). Both are opt-in routes; that code is not loaded on core routes and
 Assistant/Lab navigation links do not prefetch. LCP and CLS meet the targets on every route;
 the shortfall is main-thread blocking time.
+
+## Production deployment check (2026-11-29)
+
+Deployment `dpl_5z7CJdHWCAQZPBnbXCvAZtc7P6q9`, aliased to https://milenpenkov.vercel.app,
+deployed from the local working tree with the Vercel CLI (not yet from Git).
+
+- Full Playwright suite against production (`PLAYWRIGHT_BASE_URL=https://milenpenkov.vercel.app`): **73/73 pass**.
+- All 13 content routes 200, unknown route 404, PDF served as `application/pdf` (68,397 bytes),
+  WASM and ONNX runtime served as `application/wasm`.
+- `/api/health`: `assistant: retrieval-only`, `mcp: enabled`, 35 corpus chunks.
+- Security headers present (CSP, HSTS, `X-Frame-Options`, `Permissions-Policy`, `Referrer-Policy`);
+  no `X-Robots-Tag`; robots allows `/` and disallows `/api/`; canonical is the production domain.
+- Live MCP `tools/list` returns the 6 tools; `get_skill_evidence("Rust")` returns `context: portfolio`.
+- On-device AI on production: model loaded (WASM backend), 35 passages indexed in 21.2 s,
+  external hosts only `huggingface.co` and `us.aws.cdn.hf.co`, no POST requests.
 
 ## Manual checks
 

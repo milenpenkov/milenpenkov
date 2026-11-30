@@ -1,0 +1,15 @@
+node_modules
+.next
+crates/bench/target
+public/ort
+legacy
+test-results
+playwright-report
+blob-report
+docs/reports
+instruction.md
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts

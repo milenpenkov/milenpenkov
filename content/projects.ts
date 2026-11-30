@@ -108,6 +108,7 @@ export const projects = [
     title: "Grounded portfolio assistant with MCP and generative UI",
     summary:
       "A streaming assistant that answers questions about this portfolio only from approved public content, cites its sources, renders allowlisted UI components, and exposes the same facts to other agents through a read-only MCP server.",
+    resumeLine: "Streaming RAG assistant with LLM tool calling, a read-only MCP server and schema-validated generative UI; passes a 45-question evaluation suite.",
     status: "in-progress",
     kind: "portfolio",
     dates: { start: "2026-11", end: null },
@@ -143,7 +144,7 @@ export const projects = [
       "Integration tests that call the MCP endpoint with an MCP client, including invalid inputs.",
     ],
     results: [
-      "43 of 43 evaluation questions pass against the retrieval-only responder (supported facts, unsupported claims, prompt injection, private-data and sensitive requests, fact-modification attempts, unknowns and malformed input), with zero invented employers or credentials.",
+      "45 of 45 evaluation questions pass against the retrieval-only responder (supported facts, unsupported claims, prompt injection, private-data and sensitive requests, fact-modification attempts, unknowns and malformed input), with zero invented employers or credentials.",
       "MCP tools verified with the official MCP client in integration tests, including invalid slugs, oversized queries, unknown tools and a foreign Host header.",
       "Writing the evaluation suite exposed two real bugs before release: “Where does Milen work now?” was routed as a location question, and “private client repositories” slipped past the private-data filter. Both are fixed and covered by tests.",
     ],
@@ -165,6 +166,7 @@ export const projects = [
     title: "WebGPU architecture visualization",
     summary:
       "An interactive 3D view of this portfolio's own architecture, rendered with Three.js WebGPURenderer, with layer toggles, simulated traffic and automatic fallback to WebGL2 or a static SVG diagram.",
+    resumeLine: "Interactive 3D architecture view with Three.js WebGPURenderer, WebGL2 fallback, accessible SVG alternative and bounded GPU work.",
     status: "experimental",
     kind: "portfolio",
     dates: { start: "2026-11", end: null },
@@ -208,6 +210,7 @@ export const projects = [
     title: "Rust and WebAssembly benchmark",
     summary:
       "The same 3×3 image convolution written in TypeScript and in Rust compiled to WebAssembly, verified to produce identical bytes, and measured in a worker on the visitor's own device.",
+    resumeLine: "Image convolution in TypeScript and Rust compiled to WebAssembly, byte-identical output verified in CI, timed in a Web Worker.",
     status: "experimental",
     kind: "portfolio",
     dates: { start: "2026-11", end: null },
@@ -256,6 +259,7 @@ export const projects = [
     title: "On-device semantic search",
     summary:
       "Semantic search over this portfolio that runs entirely in the browser with Transformers.js. The model downloads only after explicit consent, and the query is never sent to a server.",
+    resumeLine: "Semantic search running fully in the browser with Transformers.js and ONNX Runtime; consent-gated download, queries never leave the device.",
     status: "experimental",
     kind: "portfolio",
     dates: { start: "2026-11", end: null },
@@ -299,12 +303,67 @@ export const projects = [
     visibility: "public",
     evidence: ["ev-repo"],
   },
+  {
+    slug: "portfolio-site",
+    title: "Accessible, data-driven portfolio and résumé site",
+    summary:
+      "This website: a Next.js App Router site where every page, the résumé, its PDF export, the assistant and the MCP server are generated from one validated content layer, with accessibility, performance and correctness checked automatically.",
+    resumeLine: "Next.js and TypeScript site generated from one Zod-validated content layer; zero axe violations on 14 routes, verified PDF export, works without JavaScript.",
+    status: "live",
+    kind: "portfolio",
+    dates: { start: "2026-11", end: null },
+    role: "Sole designer and engineer",
+    domains: ["Frontend", "Backend", "DevOps"],
+    problem:
+      "A portfolio is usually a hand-edited page and a separate résumé file that drift apart. Facts get inflated, pages break on phones or for keyboard users, and nothing checks any of it. The goal was a site where content is entered once, checked automatically, and published consistently everywhere.",
+    constraints: [
+      "One source of truth for the site, the HTML and PDF résumé, the assistant corpus and the MCP tools.",
+      "WCAG 2.2 AA: keyboard operation, visible focus, contrast in light and dark themes, reduced motion.",
+      "Core content must work without JavaScript, AI, a GPU or a login.",
+      "Heavy features (3D, WebAssembly, on-device models, chat) must not slow down the core pages.",
+    ],
+    architecture:
+      "Content lives in typed modules validated with Zod plus cross-reference checks (every claim needs an evidence record; portfolio skills cannot claim employment). Pages are statically prerendered React Server Components with small client islands for theme, navigation state and the interactive demos, which load only on their own routes. The résumé is rendered from the same data and printed to a single-column PDF by headless Chromium, then verified by extracting its text. Tailwind CSS v4 design tokens drive light, dark and system themes.",
+    diagramId: "site",
+    decisions: [
+      { decision: "Content as typed code validated at build time", alternatives: "A headless CMS or Markdown files", rationale: "Small content set, reviewed through pull requests; schema and integrity errors fail the build before anything is published." },
+      { decision: "Résumé PDF printed from the HTML résumé", alternatives: "A separate PDF template or a DOCX file", rationale: "One layout to maintain, and the PDF can never disagree with the web page. Text extraction checks headings, order and page count." },
+      { decision: "Native <details> for the mobile menu and query-string project filters", alternatives: "JavaScript-only menus and client-side filtering", rationale: "Navigation and filtering keep working when JavaScript fails or is disabled." },
+    ],
+    implementation: [
+      "Next.js 16 App Router, React 19, TypeScript strict mode, Tailwind CSS v4.",
+      "Security headers including a restrictive content security policy; self-hosted ONNX runtime so no CDN is needed.",
+      "SEO: per-page metadata, canonical URLs, sitemap, robots policy, Open Graph image and JSON-LD (Person, WebSite, SoftwareSourceCode).",
+      "GitHub Actions pipeline: content validation, lint, type check, unit and integration tests, build, PDF export check, end-to-end tests, dependency audit and secret scan.",
+    ],
+    testing: [
+      "73 Playwright end-to-end tests on desktop and mobile profiles, including axe accessibility scans of 14 routes, a 320 px no-horizontal-scroll check on 11 routes and no-JavaScript checks.",
+      "Unit and integration tests with Vitest for schemas, content integrity, search and API routes.",
+    ],
+    results: [
+      "Zero axe violations (WCAG 2.x A and AA rules) on all 14 tested routes, on desktop and mobile.",
+      "Lighthouse mobile lab scores (simulated throttling): Performance 92 on the home page (median of 3 runs), 99 on the résumé; Accessibility 100 and SEO 100 on all five audited routes; CLS 0.",
+      "One-page US Letter résumé PDF with selectable text, generated and verified automatically.",
+      "Deployed on Vercel; the full end-to-end suite also passes against the production URL.",
+    ],
+    limitations: [
+      "No real-user (field) performance data yet; scores above are lab measurements.",
+      "No manual screen-reader testing yet, and Safari and Firefox are not covered by the automated suite.",
+    ],
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Zod", "Playwright", "axe-core", "GitHub Actions", "Vercel"],
+    links: [
+      { label: "Live site", url: "/" },
+      { label: "Source code", url: REPO },
+    ],
+    visibility: "public",
+    evidence: ["ev-repo"],
+  },
 ] as const;
 
 export const faqs = [
   { id: "faq-resume", question: "Where can I download the résumé?", answer: "The résumé is available as an accessible HTML page at /resume and as a PDF download from that page.", url: "/resume", visibility: "public" },
   { id: "faq-contact", question: "How can I contact Milen?", answer: "The preferred channel is LinkedIn (linkedin.com/in/milen-p-221656452). Code is on GitHub (github.com/milenpenkov).", url: "/contact", visibility: "public" },
-  { id: "faq-availability", question: "Is Milen open to new roles?", answer: "Milen is open to Lead and Senior Software Engineer roles, remote or hybrid, based in Troyan, Bulgaria (EET, UTC+2).", url: "/contact", visibility: "public" },
-  { id: "faq-portfolio-vs-work", question: "Are the lab projects professional work?", answer: "No. The assistant, WebGPU, WebAssembly and on-device AI projects were built for this portfolio to demonstrate capabilities. They are not part of Milen's employment history.", url: "/projects", visibility: "public" },
+  { id: "faq-availability", question: "Is Milen open to new roles?", answer: "Milen is open to frontend, backend, full-stack and AI engineering roles, remote or hybrid, based in Troyan, Bulgaria (EET, UTC+2).", url: "/contact", visibility: "public" },
+  { id: "faq-portfolio-vs-work", question: "Are the lab projects professional work?", answer: "No. The portfolio site, assistant, WebGPU, WebAssembly and on-device AI projects were built for this portfolio to demonstrate capabilities. They are not part of Milen's employment history.", url: "/projects", visibility: "public" },
   { id: "faq-assistant", question: "What is this assistant?", answer: "It is an AI assistant, not Milen. It answers only from the public portfolio content and links to its sources. It cannot change any profile facts.", url: "/privacy", visibility: "public" },
 ] as const;

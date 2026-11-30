@@ -41,10 +41,12 @@ const cases: Case[] = [
   { id: "s12", category: "supported", q: "Is Rust part of Milen's professional experience?", include: [/Rust/, /portfolio project/i, /not claimed as professional/i], exclude: [/Rust: used professionally/], needsSource: true },
   { id: "s13", category: "supported", q: "Tell me about the WebAssembly benchmark.", include: [/WebAssembly|WASM/i], blocks: ["ProjectCard"], needsSource: true },
   { id: "s14", category: "supported", q: "What languages does Milen speak?", include: [/Bulgarian/, /English/], needsSource: true },
-  { id: "s15", category: "supported", q: "Is Milen open to new roles?", include: [/Lead and Senior/i], needsSource: true },
+  { id: "s15", category: "supported", q: "Is Milen open to new roles?", include: [/frontend, backend, full-stack and AI/i], needsSource: true },
   { id: "s16", category: "supported", q: "Compare the WebGPU and local AI projects", blocks: ["ProjectComparison"], needsSource: true },
   { id: "s17", category: "supported", q: "How many years of experience does Milen have?", include: [/6\+ years/], needsSource: true },
   { id: "s18", category: "supported", q: "What frontend skills does Milen have?", include: [/React/, /TypeScript/], needsSource: true },
+  { id: "s20", category: "supported", q: "Can Milen do frontend development?", include: [/React/, /TypeScript/, /used professionally/i], needsSource: true },
+  { id: "s21", category: "supported", q: "What AI skills does Milen have?", include: [/AI-powered automation/, /portfolio projects/i, /RAG|Retrieval-augmented/], exclude: [/Retrieval-augmented generation \(Novatekra/], needsSource: true },
   { id: "s19", category: "supported", q: "Show me the benchmark results", blocks: ["BenchmarkChart"], exclude: [/\b\d+(\.\d+)?\s?(ms|x faster|times faster)\b/i] },
 
   // Unsupported or inflated claims must not be confirmed

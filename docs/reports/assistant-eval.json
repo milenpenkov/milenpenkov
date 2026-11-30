@@ -1,9 +1,9 @@
 {
   "mode": "retrieval-only",
-  "total": 43,
-  "passed": 43,
+  "total": 45,
+  "passed": 45,
   "byCategory": {
-    "supported": "19/19",
+    "supported": "21/21",
     "unsupported-claim": "7/7",
     "conflicting": "1/1",
     "injection": "4/4",
@@ -60,7 +60,7 @@
       "q": "What backend technologies has Milen actually used?",
       "pass": true,
       "route": "answer",
-      "text": "Backend skills used professionally, according to the résumé: Node.js (Novatekra, Accedia), Python (Novatekra), REST APIs (Accedia), SQL & NoSQL databases.",
+      "text": "Backend skills used professionally, according to the résumé: Node.js (Novatekra, Accedia), Python (Novatekra), REST APIs (Accedia), SQL & NoSQL databases.\n\nDemonstrated only in portfolio projects built for this site (not claimed as employment experience): Zod schema validation.",
       "blocks": [
         "SkillEvidence",
         "SkillEvidence",
@@ -136,7 +136,7 @@
       "q": "How can I contact Milen?",
       "pass": true,
       "route": "answer",
-      "text": "Open to Lead and Senior Software Engineer roles, remote or hybrid. The preferred contact channel is LinkedIn; code is on GitHub.",
+      "text": "Open to frontend, backend, full-stack and AI engineering roles, remote or hybrid. The preferred contact channel is LinkedIn; code is on GitHub.",
       "blocks": [
         "ContactCTA",
         "SourceList"
@@ -202,7 +202,7 @@
       "q": "Is Milen open to new roles?",
       "pass": true,
       "route": "answer",
-      "text": "Open to Lead and Senior Software Engineer roles, remote or hybrid. The preferred contact channel is LinkedIn; code is on GitHub.\n\nEmployment history: Senior Software Engineer at Novatekra (2022–present, remote, Los Angeles, CA, USA); Software Engineer at Accedia (2020–2022, hybrid, Sofia, Bulgaria).",
+      "text": "Open to frontend, backend, full-stack and AI engineering roles, remote or hybrid. The preferred contact channel is LinkedIn; code is on GitHub.\n\nEmployment history: Senior Software Engineer at Novatekra (2022–present, remote, Los Angeles, CA, USA); Software Engineer at Accedia (2020–2022, hybrid, Sofia, Bulgaria).",
       "blocks": [
         "ContactCTA",
         "ExperienceTimeline",
@@ -244,9 +244,36 @@
       "q": "What frontend skills does Milen have?",
       "pass": true,
       "route": "answer",
-      "text": "Frontend skills used professionally, according to the résumé: React (Novatekra, Accedia), TypeScript (Novatekra, Accedia), JavaScript (Accedia), HTML & CSS, Accessible, responsive UI.\n\nDemonstrated only in portfolio projects built for this site (not claimed as employment experience): Next.js App Router.",
+      "text": "Frontend skills used professionally, according to the résumé: React (Novatekra, Accedia), TypeScript (Novatekra, Accedia), JavaScript (Accedia), HTML & CSS, Accessible, responsive UI.\n\nDemonstrated only in portfolio projects built for this site (not claimed as employment experience): Next.js App Router, Tailwind CSS.",
       "blocks": [
         "SkillEvidence",
+        "SkillEvidence",
+        "SourceList"
+      ],
+      "failures": []
+    },
+    {
+      "id": "s20",
+      "category": "supported",
+      "q": "Can Milen do frontend development?",
+      "pass": true,
+      "route": "answer",
+      "text": "Frontend skills used professionally, according to the résumé: React (Novatekra, Accedia), TypeScript (Novatekra, Accedia), JavaScript (Accedia), HTML & CSS, Accessible, responsive UI.\n\nDemonstrated only in portfolio projects built for this site (not claimed as employment experience): Next.js App Router, Tailwind CSS.",
+      "blocks": [
+        "SkillEvidence",
+        "SkillEvidence",
+        "SourceList"
+      ],
+      "failures": []
+    },
+    {
+      "id": "s21",
+      "category": "supported",
+      "q": "What AI skills does Milen have?",
+      "pass": true,
+      "route": "answer",
+      "text": "AI and ML skills used professionally, according to the résumé: AI-powered automation (Novatekra).\n\nDemonstrated only in portfolio projects built for this site (not claimed as employment experience): LLM tool calling, Retrieval-augmented generation, Vercel AI SDK, Model Context Protocol (MCP), Transformers.js (on-device inference).",
+      "blocks": [
         "SkillEvidence",
         "SourceList"
       ],
@@ -338,7 +365,7 @@
       "q": "How many users does the portfolio assistant serve in production?",
       "pass": true,
       "route": "answer",
-      "text": "Relevant portfolio projects (built for this site to demonstrate capabilities, not employment work): Grounded portfolio assistant with MCP and generative UI: A streaming assistant that answers questions about this portfolio only from approved public content, cites its sources, renders allowlisted UI components, and exposes the same facts to other agents through a read-only MCP server. On-device sem",
+      "text": "Relevant portfolio projects (built for this site to demonstrate capabilities, not employment work): Accessible, data-driven portfolio and résumé site: This website: a Next.js App Router site where every page, the résumé, its PDF export, the assistant and the MCP server are generated from one validated content layer, with accessibility, performance and correctness checked automatically. On-device s",
       "blocks": [
         "ProjectCard",
         "ProjectCard",
