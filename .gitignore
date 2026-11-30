@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+crates/**/target/
+test-results/
+playwright-report/
+blob-report/
+.vercel
+public/ort/
+scripts/_*.mjs

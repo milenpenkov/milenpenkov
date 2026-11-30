@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Design tokens: neutral palette + one accent. Contrast pairs checked for WCAG 2.2 AA. */
+:root {
+  --bg: #fbfaf8;
+  --bg-elev: #ffffff;
+  --bg-sunk: #f3f1ed;
+  --fg: #17171a;
+  --fg-muted: #55555c;
+  --fg-subtle: #6b6b73;
+  --border: #e4e1dc;
+  --border-strong: #cdc9c2;
+  --accent: #1f5bd8;
+  --accent-fg: #ffffff;
+  --accent-soft: #e8effc;
+  --accent-text: #1b4fbd;
+  --ok: #17734a;
+  --warn: #8a5a00;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #0f1012;
+  --bg-elev: #17181b;
+  --bg-sunk: #0b0c0d;
+  --fg: #ecebe8;
+  --fg-muted: #a9a8a3;
+  --fg-subtle: #94938e;
+  --border: #2a2b2f;
+  --border-strong: #3a3b40;
+  --accent: #7aa2ff;
+  --accent-fg: #0b1020;
+  --accent-soft: #18213a;
+  --accent-text: #93b4ff;
+  --ok: #4cc38a;
+  --warn: #e3b341;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-elev: var(--bg-elev);
+  --color-sunk: var(--bg-sunk);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-subtle: var(--fg-subtle);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-text: var(--accent-text);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Iowan Old Style", "Charter", "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "Segoe UI Mono", Menlo, Consolas, monospace;
+}
+
+html { background: var(--bg); color: var(--fg); -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
+body { font-family: var(--font-sans); line-height: 1.6; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--accent-soft); color: var(--fg); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+.prose-body p + p { margin-top: 1rem; }
+.prose-body a { color: var(--accent-text); text-decoration: underline; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* Print: résumé page prints as a clean single-column document. */
+@page { size: Letter; margin: 0.55in 0.6in; }
+@media print {
+  :root, [data-theme="dark"] { --bg: #fff; --fg: #000; --fg-muted: #222; --fg-subtle: #333; --border: #bbb; --accent-text: #000; color-scheme: light; }
+  html, body { background: #fff !important; color: #000 !important; font-size: 10.5pt; line-height: 1.4; }
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  a { color: #000 !important; text-decoration: none !important; }
+  .resume-doc section { break-inside: auto; }
+  .resume-doc .entry { break-inside: avoid; }
+  .resume-doc h2 { break-after: avoid; }
+}
+.print-only { display: none; }

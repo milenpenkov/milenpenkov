@@ -1,0 +1,50 @@
+{
+  "name": "milenpenkov-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "npm@12.2.1",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "npm run wasm:copy && next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "eval:assistant": "vitest run tests/eval",
+    "content:validate": "vitest run tests/unit/content.test.ts",
+    "wasm:build": "cargo build --manifest-path crates/bench/Cargo.toml --target wasm32-unknown-unknown --release && npm run wasm:copy",
+    "wasm:copy": "node scripts/copy-wasm.mjs",
+    "resume:export": "node scripts/export-resume.mjs"
+  },
+  "dependencies": {
+    "@ai-sdk/react": "^4.0.189",
+    "@huggingface/transformers": "^4.3.2",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "ai": "^7.0.184",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "eslint": "^10.16.0",
+    "eslint-config-next": "^16.4.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "unpdf": "^2.2.3",
+    "vitest": "^5.1.2"
+  }
+}
